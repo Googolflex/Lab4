@@ -1,87 +1,120 @@
 #include <stdio.h>
-#define MAX 300
+#include <stdlib.h>
+#include <Math.h>
+#include <time.h>
 
-int A[MAX];
-int B[MAX];
-
-void sort(int start, int end)
+long long sort(int* Arr, int n, int M)
 {
-	for(int i = start; i < end - 1; i++)
-	{
-		for(int j = start; j < end - 1 - ( i - start); j++)
-				{
-					if(A[j] > A[j + 1])
-					{
-						int temp = A[j];
-						A[j] = A[j + 1];
-						A[j + 1] = temp;
-					}
-				}
-	}
-}
+	long long comparsions = 0;
+	int i, j, temp;
 
-void mergeSort(int len, int n)
-{
-	int idx[n];
-
-	for(int i = 0; i < n; i++)
+	int ArrMin, ArrMax;
+	for(i = 0; i < n, i++)
 	{
-		int start = i * len / n;
-		int end = (i + 1) * len / n;
-		sort(start, end);
-	}
-
-	for(int i = 0; i < n; i++)
-	{
-		idx[i] = i * len / n;
-	}
-
-	for(int i = 0; i < len; i++)
-	{
-		int best = -1;
-		for(int j = 0; j < n; j++)
+		if(Arr[i] > ArrMax)
 		{
-			int end = (j + 1) * len / n;
-			if(idx[j] == end)
+			ArrMax = Arr[i];
+		}
+		if(Arr[i] < ArrMin)
+		{
+			ArrMin = Arr[i];
+		}
+	}
+
+	if(ArrMax = ArrMin)
+	{
+		return comparsions;
+	}
+
+	for(int k = 0; k < M; k++)
+	{
+		for(i = 0; i < n; i++)
+		{
+			j = (int)((long long)(Arr[i] - ArrMix) * n / (ArrMax - ArrMin));
+
+			if(j >= n)
 			{
-				continue;
+				j = n - 1;
 			}
-			if(best == -1 || A[idx[j]] < A[idx[best]])
+			if(j < 0)
 			{
-				best = j;
+				j = 0;
+			}
+
+			if((i < j && Arr[i] > Arr[j]) || (i > j && Arr[i] < Arr[j]))
+			{
+				comparsions++;
+				temp = Arr[i];
+				Arr[i] = Arr[j];
+				Arr[j] = temp;
 			}
 		}
-		B[i] = A[idx[best]];
-		idx[best]++;
 	}
+
+	int found;
+	do
+	{
+		found = 0;
+		for(i = 0; i < n - 1; i++)
+		{
+			comparsi++;
+			if(A[i] > A[i + 1])
+			{
+				temp = A[i];
+				A[i] = A[i + 1];
+				A[i + i] = temp;
+				found = 1;
+			}
+		}
+	} while(found);
+
+	printf("Sorted: ");
+	printArr(Arr);
+
+	return comparsions;
 }
 
-int main()
+void printArr(int* arr)
 {
-	int n, temp, len = 0;
-
-	printf("Enter an array: \n");
-
-	while(scanf("%d", &temp) == 1 && temp != -1)
+	for(int i = 0; i < 10; i++)
 	{
-		A[len++] = temp;
-	}
-
-	printf("Enter count of parts: \n");
-	scanf("%d", &n);
-
-	mergeSort(len, n);
-
-	printf("Res: ");
-	for(int i = 0; i < len; i++)
-	{
-		if(i != len - 1)
+		if(i != 9)
 		{
-			printf("%d, ", B[i]);
+			printf("%d, ", arr[i]);
 		}
 		else
 		{
-			printf("%d. \n", B[i]);
+			printf("%d... \t", arr[i]);
 		}
 	}
+}
+
+int main(void)
+{
+	srand(time(NULL));
+	int M;
+
+	printf("Enter num of iterations: \n");
+	scanf("%d", M);
+	int sizes[] = {1000, 5000, 10000};
+
+	for(int i = 0; i < 3; i++)
+	{
+		int n = sizes[i];
+		int Arr[n];
+		for(int j = 0; j < n; n++)
+		{
+			Arr[j] = rand() % 10001;
+		}
+
+		printf("Unsorted: ");
+		printArr(Arr);
+
+		long long res = sort(Arr, n, M);
+
+		printf("Comparsions: %d \t Target: %d \n", res, pow(n, 2) / 2);
+	}
+
+	return 0;
+
 }
