@@ -1,78 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <Math.h>
+#include <math.h>
 #include <time.h>
-
-long long sort(int* Arr, int n, int M)
-{
-	long long comparsions = 0;
-	int i, j, temp;
-
-	int ArrMin, ArrMax;
-	for(i = 0; i < n, i++)
-	{
-		if(Arr[i] > ArrMax)
-		{
-			ArrMax = Arr[i];
-		}
-		if(Arr[i] < ArrMin)
-		{
-			ArrMin = Arr[i];
-		}
-	}
-
-	if(ArrMax = ArrMin)
-	{
-		return comparsions;
-	}
-
-	for(int k = 0; k < M; k++)
-	{
-		for(i = 0; i < n; i++)
-		{
-			j = (int)((long long)(Arr[i] - ArrMix) * n / (ArrMax - ArrMin));
-
-			if(j >= n)
-			{
-				j = n - 1;
-			}
-			if(j < 0)
-			{
-				j = 0;
-			}
-
-			if((i < j && Arr[i] > Arr[j]) || (i > j && Arr[i] < Arr[j]))
-			{
-				comparsions++;
-				temp = Arr[i];
-				Arr[i] = Arr[j];
-				Arr[j] = temp;
-			}
-		}
-	}
-
-	int found;
-	do
-	{
-		found = 0;
-		for(i = 0; i < n - 1; i++)
-		{
-			comparsi++;
-			if(A[i] > A[i + 1])
-			{
-				temp = A[i];
-				A[i] = A[i + 1];
-				A[i + i] = temp;
-				found = 1;
-			}
-		}
-	} while(found);
-
-	printf("Sorted: ");
-	printArr(Arr);
-
-	return comparsions;
-}
 
 void printArr(int* arr)
 {
@@ -89,20 +18,89 @@ void printArr(int* arr)
 	}
 }
 
+long long sort(int* Arr, int n, int M)
+{
+	long long comparisons = 0;
+	int i, j, temp;
+
+	int ArrMin = Arr[0], ArrMax = Arr[0];
+	for(i = 0; i < n; i++)
+	{
+		comparisons += 2;
+		if(Arr[i] > ArrMax)
+		{
+			ArrMax = Arr[i];
+		}
+		if(Arr[i] < ArrMin)
+		{
+			ArrMin = Arr[i];
+		}
+	}
+
+	if(ArrMax == ArrMin)
+	{
+		return comparisons;
+	}
+
+	for(int k = 0; k < M; k++)
+	{
+		for(i = 0; i < n; i++)
+		{
+			j = (int)((long long)(Arr[i] - ArrMin) * n / (ArrMax - ArrMin));
+
+			if(j >= n)
+			{
+				j = n - 1;
+			}
+			if(j < 0)
+			{
+				j = 0;
+			}
+
+			if((i < j && Arr[i] > Arr[j]) || (i > j && Arr[i] < Arr[j]))
+			{
+				comparisons++;
+				temp = Arr[i];
+				Arr[i] = Arr[j];
+				Arr[j] = temp;
+			}
+		}
+	}
+
+	int found;
+	do
+	{
+		found = 0;
+		for(i = 0; i < n - 1; i++)
+		{
+			comparisons++;
+			if(Arr[i] > Arr[i + 1])
+			{
+				temp = Arr[i];
+				Arr[i] = Arr[i + 1];
+				Arr[i + 1] = temp;
+				found = 1;
+			}
+		}
+	} while(found);
+
+	return comparisons;
+}
+
 int main(void)
 {
 	srand(time(NULL));
 	int M;
 
 	printf("Enter num of iterations: \n");
-	scanf("%d", M);
+	scanf_s("%d", &M);
 	int sizes[] = {1000, 5000, 10000};
 
 	for(int i = 0; i < 3; i++)
 	{
 		int n = sizes[i];
 		int Arr[n];
-		for(int j = 0; j < n; n++)
+		for(int j = 0; j < n; j++)
 		{
 			Arr[j] = rand() % 10001;
 		}
@@ -111,8 +109,11 @@ int main(void)
 		printArr(Arr);
 
 		long long res = sort(Arr, n, M);
+		
+		printf("Sorted: ");
+		printArr(Arr);
 
-		printf("Comparsions: %d \t Target: %d \n", res, pow(n, 2) / 2);
+		printf("Comparsions: %lld \t Target: %lld \n", res, (long long)pow(n, 2) / 2);
 	}
 
 	return 0;
