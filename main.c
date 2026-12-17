@@ -113,7 +113,7 @@ int main(void)
 		printf("Sorted: ");
 		printArr(Arr);
 
-		printf("Comparsions: %lld \t Target: %lld \n", res, (long long)pow(n, 2) / 2);
+		printf("Comparsions: %lld \t Target: %lld \n", res, (long long)pow(n, 2));
 	}
 
 	return 0;
